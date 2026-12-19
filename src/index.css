@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --valence-black: #080508;
+    --valence-surface: #10070B;
+    --valence-maroon: #570019;
+    --valence-crimson: #C8103E;
+    --valence-accent: #E52B50;
+    --valence-white: #F5F1F2;
+    --valence-muted: #A49AA0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #080508;
+    color: #F5F1F2;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080508;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -8%, rgba(87, 0, 25, 0.34), transparent 72%),
+      radial-gradient(circle at 85% 20%, rgba(200, 16, 62, 0.08), transparent 45%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .valence-card {
+    background: linear-gradient(160deg, rgba(24, 10, 16, 0.9) 0%, rgba(12, 6, 9, 0.96) 100%);
+    border: 1px solid rgba(200, 16, 62, 0.22);
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(12px);
+  }
+
+  .valence-card-hover {
+    @apply valence-card transition-all duration-300;
+  }
+
+  .valence-card-hover:hover {
+    border-color: rgba(229, 43, 80, 0.45);
+    box-shadow: 0 0 0 1px rgba(200, 16, 62, 0.22), 0 18px 38px -16px rgba(200, 16, 62, 0.22);
+    transform: translateY(-2px);
+  }
+
+  .valence-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8103E] px-5 py-2.5 text-sm font-semibold text-[#F5F1F2] transition-all duration-200 hover:bg-[#E52B50] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 8px 22px -8px rgba(200, 16, 62, 0.65);
+  }
+
+  .valence-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8103E]/35 bg-[#10070B]/80 px-5 py-2.5 text-sm font-semibold text-[#F5F1F2] transition-all duration-200 hover:border-[#E52B50]/70 hover:bg-[#570019]/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .valence-input {
+    @apply w-full rounded-xl border border-[#C8103E]/25 bg-[#080508]/85 px-4 py-2.5 text-sm text-[#F5F1F2] placeholder-[#A49AA0]/60 transition-colors focus:border-[#E52B50] focus:outline-none focus:ring-2 focus:ring-[#C8103E]/25;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle market grid backdrop */
+.market-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(200, 16, 62, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 16, 62, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Smooth ticker animation */
+@keyframes valence-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-valence-marquee {
+  display: flex;
+  width: max-content;
+  animation: valence-marquee 42s linear infinite;
+}
+
+.animate-valence-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 16, 62, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 43, 80, 0.6);
+}
